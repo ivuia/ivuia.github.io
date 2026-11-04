@@ -7,11 +7,11 @@
     "status": "concluído"
   },
   {
-    "name": "BuzzHeavier-Manager",
-    "desc": "Interface web para gerenciar arquivos no buzzHeavier.",
-    "url": "https://github.com/blazerTweaks/BuzzHeavier-Manager",
-    "lang": "React",
-    "status": "pausado"
+    "name": "RSS-Reader",
+    "desc": "Leitor de RSS com interface web moderna.",
+    "url": "https://github.com/blazerTweaks/RSS-Reader",
+    "lang": ["HTML", "JS"],
+    "status": "em andamento"
   },
   {
     "name": "aidoku-pt-br-sources",
@@ -19,5 +19,12 @@
     "url": "https://github.com/blazerTweaks/aidoku-pt-br-sources",
     "lang": "Rust",
     "status": "em andamento"
+  },
+  {
+    "name": "BuzzHeavier-Manager",
+    "desc": "Interface web para gerenciar arquivos no buzzHeavier.",
+    "url": "https://github.com/blazerTweaks/BuzzHeavier-Manager",
+    "lang": "React",
+    "status": "pausado"
   }
 ]
