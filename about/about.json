@@ -2,20 +2,20 @@
   "avatar": "src/imgs/avatar.gif",
   "nome": "interlude",
   "ocupacao": "desenvolvedor em formação",
-  "bio": "Olá! Meu nome é Blazer. Estou estudando programação com foco em desenvolvimento web. Atualmente estou construindo projetos próprios para desenvolver minhas habilidades e criar um portfólio para futuras oportunidades na área de tecnologia.",
+  "bio": "Olá! Meu nome é Gabriel. Estou estudando programação com foco em desenvolvimento web. Atualmente estou construindo projetos próprios para desenvolver minhas habilidades e criar um portfólio para futuras oportunidades na área de tecnologia.",
   "informacoes": {
-    "idade": "18 anos",
+    "idade": "19 anos",
     "localizacao": "Rio Grande do Sul, Brasil",
     "ocupacao": "Estudante"
   },
   "favoritos": {
-    "artistas": ["Bunii", "Bladee", "Isobel", "Lucy Bedroque"],
-    "jogos": ["Silent Hill 3", "Elden Ring", "Blue prince", "Cairn"],
-    "animes": ["Sword Art Online", "Attack On Titan", "Hell's paradise", "Code Geass", "Steins;Gate"]
+    "artistas": ["Bunii", "Bladee", "Isobel", "Kuru"],
+    "jogos": ["Silent Hill 3", "Elden Ring", "Blue prince", "KH2"],
+    "animes": ["SAO", "Angel Beats", "Code Geass", "Steins;Gate"]
   },
   "atualmente": {
-    "lendo": ["Hell's paradise"],
-    "assistindo": ["Witch Hat Atelier", "Wistoria: Wand and Sword", "Re:zero Season 4", "Gachiakuta"],
-    "jogando": ["Danganronpa Trigger Havoc"]
+    "lendo": ["Spy x family"],
+    "assistindo": ["Fate/Stay Night"],
+    "jogando": ["Osu!", "subahibi"]
   }
 }
