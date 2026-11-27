@@ -1,28 +1,62 @@
-/* ============================================================
-   JOURNAL STYLES — cole no final do seu style.css
-   ============================================================ */
+.journal-page {
+  width: 100%;
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 72px 0 64px;
+  font-family: "Satoshi", sans-serif;
+}
 
-/* Lista de entradas */
+.journal-page:not(.is-reading) {
+  max-width: 380px;
+}
+
+.journal-page .page-title {
+  margin-bottom: 24px;
+}
+
+.journal-page.is-reading .page-title {
+  display: none;
+}
+
+.journal-status,
+.journal-loading,
+.journal-empty {
+  font-family: "Satoshi", sans-serif;
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.3);
+}
+
 .journal-list {
-  display: flex;
-  flex-direction: column;
-  gap: 0;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.journal-list li + li {
+  border-top: 1px solid rgba(255, 255, 255, 0.07);
 }
 
 .journal-entry {
-  padding: 14px 0;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
-  cursor: pointer;
-  transition: opacity 0.15s ease;
   display: grid;
-  grid-template-columns: 110px 1fr;
-  grid-template-rows: auto auto;
+  grid-template-columns: 100px 1fr;
   align-items: baseline;
   gap: 0 12px;
+
+  width: 100%;
+  padding: 14px 0;
+
+  background: none;
+  border: 0;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: opacity 0.15s ease;
 }
 
-.journal-entry:last-child {
-  border-bottom: none;
+.journal-entry:focus-visible {
+  outline: 1px solid rgba(255, 255, 255, 0.4);
+  outline-offset: 2px;
 }
 
 .journal-entry:hover {
@@ -30,107 +64,180 @@
 }
 
 .journal-date {
-  font-size: 11px;
-  color: rgba(255, 255, 255, 0.35);
-  font-family: "Satoshi", sans-serif;
-  letter-spacing: 0.03em;
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.38);
+  font-variant-numeric: tabular-nums;
   white-space: nowrap;
 }
 
+.journal-entry-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
 .journal-title {
-  font-size: 14px;
+  font-size: 15px;
   font-weight: 500;
-  color: rgba(255, 255, 255, 0.85);
-  font-family: "Satoshi", sans-serif;
-  margin: 0;
+  line-height: 1.4;
+  color: rgba(255, 255, 255, 0.88);
+}
+
+.journal-subtitle {
+  font-size: 13px;
+  line-height: 1.45;
+  color: rgba(255, 255, 255, 0.4);
 }
 
 .journal-tags {
-  grid-column: 2;
   display: flex;
   flex-wrap: wrap;
-  gap: 4px;
-  margin-top: 5px;
+  gap: 4px 8px;
+  margin-top: 4px;
 }
 
 .journal-tag {
-  font-size: 10px;
-  color: rgba(255, 255, 255, 0.25);
-  font-family: "Satoshi", sans-serif;
-  letter-spacing: 0.04em;
+  font-size: 11px;
+  letter-spacing: 0.03em;
+  color: rgba(255, 255, 255, 0.3);
 }
 
 .journal-tag::before {
   content: "#";
 }
 
-/* Post aberto */
 .journal-post {
   display: flex;
   flex-direction: column;
-  gap: 20px;
+  gap: 28px;
 }
 
 .journal-back {
-  background: none;
-  border: none;
-  cursor: pointer;
-  color: rgba(255, 255, 255, 0.35);
-  font-family: "Satoshi", sans-serif;
-  font-size: 12px;
-  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
   width: fit-content;
-  transition: color 0.15s ease;
-  letter-spacing: 0.02em;
+  margin-left: -8px;
+  padding: 6px 12px 6px 6px;
+  background: none;
+  border: 0;
+  border-radius: 6px;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1;
+  color: rgba(255, 255, 255, 0.55);
+  cursor: pointer;
+}
+
+.journal-back-icon {
+  flex-shrink: 0;
 }
 
 .journal-back:hover {
-  color: rgba(255, 255, 255, 0.7);
+  color: rgba(255, 255, 255, 0.95);
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.journal-back:active {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.journal-back:focus-visible {
+  color: rgba(255, 255, 255, 0.95);
+  outline: 1px solid rgba(255, 255, 255, 0.4);
 }
 
 .journal-post-header {
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: 6px;
+  padding-bottom: 24px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.journal-post-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 6px;
+  font-size: 12.5px;
+  color: rgba(255, 255, 255, 0.38);
+  font-variant-numeric: tabular-nums;
+}
+
+.journal-dot {
+  color: rgba(255, 255, 255, 0.2);
+}
+
+.journal-edited {
+  font-style: italic;
 }
 
 .journal-post-title {
-  font-size: 18px;
+  margin: 2px 0 0;
+  font-size: 26px;
   font-weight: 700;
-  color: rgba(255, 255, 255, 0.9);
-  font-family: "Satoshi", sans-serif;
-  margin: 0;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  color: rgba(255, 255, 255, 0.95);
 }
 
-/* Markdown body */
+.journal-post-subtitle {
+  margin: 0;
+  font-size: 15px;
+  color: rgba(255, 255, 255, 0.45);
+}
+
 .markdown-body {
-  font-family: "Satoshi", sans-serif;
-  font-size: 13.5px;
-  line-height: 1.75;
-  color: rgba(255, 255, 255, 0.6);
+  font-size: 15px;
+  line-height: 1.8;
+  color: rgba(255, 255, 255, 0.72);
+  overflow-wrap: break-word;
+}
+
+.markdown-body > :first-child {
+  margin-top: 0;
+}
+
+.markdown-body > :last-child {
+  margin-bottom: 0;
 }
 
 .markdown-body p {
-  margin: 0 0 1em;
+  margin: 0 0 1.1em;
 }
 
+.markdown-body h1,
 .markdown-body h2,
-.markdown-body h3 {
-  color: rgba(255, 255, 255, 0.8);
+.markdown-body h3,
+.markdown-body h4,
+.markdown-body h5,
+.markdown-body h6 {
+  margin: 1.8em 0 0.6em;
   font-weight: 600;
-  margin: 1.4em 0 0.5em;
+  line-height: 1.3;
+  color: rgba(255, 255, 255, 0.9);
 }
 
+.markdown-body h1 {
+  font-size: 20px;
+}
 .markdown-body h2 {
-  font-size: 15px;
+  font-size: 18px;
 }
 .markdown-body h3 {
-  font-size: 13.5px;
+  font-size: 16px;
+}
+.markdown-body h4,
+.markdown-body h5,
+.markdown-body h6 {
+  font-size: 15px;
 }
 
 .markdown-body strong {
-  color: rgba(255, 255, 255, 0.8);
   font-weight: 600;
+  color: rgba(255, 255, 255, 0.9);
 }
 
 .markdown-body em {
@@ -138,115 +245,127 @@
 }
 
 .markdown-body a {
-  color: rgba(255, 255, 255, 0.7);
+  color: rgba(255, 255, 255, 0.9);
   text-decoration: underline;
+  text-decoration-color: rgba(255, 255, 255, 0.3);
   text-underline-offset: 3px;
+}
+
+.markdown-body a:hover {
+  text-decoration-color: rgba(255, 255, 255, 0.85);
 }
 
 .markdown-body hr {
   border: none;
   border-top: 1px solid rgba(255, 255, 255, 0.08);
-  margin: 1.5em 0;
+  margin: 2em 0;
 }
 
 .markdown-body blockquote {
-  border-left: 2px solid rgba(255, 255, 255, 0.15);
-  padding-left: 14px;
-  margin: 1em 0;
-  color: rgba(255, 255, 255, 0.4);
-  font-style: italic;
+  margin: 1.2em 0;
+  padding: 2px 0 2px 16px;
+  border-left: 2px solid rgba(255, 255, 255, 0.18);
+  color: rgba(255, 255, 255, 0.5);
+}
+
+.markdown-body blockquote > :first-child {
+  margin-top: 0;
+}
+
+.markdown-body blockquote > :last-child {
+  margin-bottom: 0;
 }
 
 .markdown-body ul,
 .markdown-body ol {
+  margin: 0.4em 0 1.1em;
   padding-left: 1.4em;
-  margin: 0.5em 0 1em;
 }
 
 .markdown-body li {
   margin-bottom: 0.3em;
 }
 
+.markdown-body li::marker {
+  color: rgba(255, 255, 255, 0.3);
+}
+
+.markdown-body img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin: 1.4em 0;
+  border-radius: 8px;
+}
+
+.markdown-body iframe {
+  display: block;
+  max-width: 100%;
+  margin: 1.4em 0;
+  border: 0;
+}
+
 .markdown-body code {
-  font-family: monospace;
-  font-size: 12px;
-  background: rgba(255, 255, 255, 0.06);
+  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+  font-size: 0.85em;
   padding: 2px 5px;
-  border-radius: 3px;
-  color: rgba(255, 255, 255, 0.7);
-}
-
-.journal-empty {
-  color: rgba(255, 255, 255, 0.25);
-  font-family: "Satoshi", sans-serif;
-  font-size: 13px;
-}
-
-/* subtítulo na lista */
-.journal-entry-text {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-}
-
-.journal-subtitle {
-  font-size: 12px;
-  color: rgba(255, 255, 255, 0.28);
-  font-family: "Satoshi", sans-serif;
-  margin: 0;
-}
-
-/* subtítulo no post aberto */
-.journal-post-subtitle {
-  font-size: 13px;
-  color: rgba(255, 255, 255, 0.35);
-  font-family: "Satoshi", sans-serif;
-  margin: 2px 0 0;
-  font-style: italic;
-}
-
-.journal-date {
-  font-size: 13.5px;
-}
-
-.journal-title {
-  font-size: 14.5px;
-}
-
-.journal-subtitle {
-  font-size: 13px;
-}
-
-.journal-post-title {
-  font-size: 20px;
-}
-
-.journal-post-subtitle {
-  font-size: 13px;
-}
-
-.markdown-body {
-  font-size: 15px;
-}
-
-.journal-post {
-  max-width: 70vh;
-  overflow-x: auto;
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.07);
+  color: rgba(255, 255, 255, 0.8);
 }
 
 .markdown-body pre {
+  margin: 1.2em 0;
+  padding: 14px 16px;
+  overflow-x: auto;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.06);
   background: rgba(22, 22, 22, 0.75) !important;
-  border-radius: 6px;
-  padding: 14px;
+  line-height: 1.6;
 }
 
 .markdown-body pre code {
+  padding: 0;
+  font-size: 13px;
   background: transparent !important;
 }
 
-.journal-edited {
-  font-size: 10.5px;
-  color: rgba(255, 255, 255, 0.2);
-  font-family: "Satoshi", sans-serif;
-  font-style: italic;
+.markdown-body table {
+  width: 100%;
+  margin: 1.2em 0;
+  border-collapse: collapse;
+  font-size: 14px;
+  display: block;
+  overflow-x: auto;
+}
+
+.markdown-body th,
+.markdown-body td {
+  padding: 6px 12px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  text-align: left;
+}
+
+.markdown-body th {
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+@media (max-width: 600px) {
+  .journal-page {
+    padding-top: 56px;
+  }
+
+  .journal-entry {
+    grid-template-columns: 88px 1fr;
+    gap: 0 10px;
+  }
+
+  .journal-post-title {
+    font-size: 22px;
+  }
+
+  .markdown-body {
+    font-size: 14.5px;
+  }
 }
