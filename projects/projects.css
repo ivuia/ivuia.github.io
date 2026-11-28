@@ -5,7 +5,6 @@
   margin-top: 20px;
 }
 
-/* Card */
 .project-card {
   display: flex;
   flex-direction: column;
@@ -28,7 +27,6 @@
   background: rgba(255, 255, 255, 0.055);
 }
 
-/* Topo: nome + badge de status */
 .project-card-top {
   display: flex;
   align-items: flex-start;
@@ -45,7 +43,6 @@
   line-height: 1.3;
 }
 
-/* Badge de status */
 .project-status {
   font-size: 9.5px;
   font-family: "Satoshi", sans-serif;
@@ -87,7 +84,6 @@
   border: 1px solid rgba(255, 255, 255, 0.1);
 }
 
-/* Descrição */
 .project-card-desc {
   font-size: 11.5px;
   color: rgba(255, 255, 255, 0.28);
@@ -96,7 +92,6 @@
   line-height: 1.5;
 }
 
-/* Rodapé: linguagem + tags */
 .project-card-footer {
   display: flex;
   align-items: center;
@@ -129,7 +124,6 @@
   content: "#";
 }
 
-/* Estados de loading/erro */
 .projects-empty,
 .projects-loading,
 .projects-error {
@@ -138,7 +132,6 @@
   font-size: 13px;
 }
 
-/* Responsivo: 1 coluna em telas pequenas */
 @media (max-width: 600px) {
   .projects-grid {
     grid-template-columns: 1fr;
