@@ -1,3 +1,5 @@
+// projects.js — renderiza projetos a partir do index.json manual
+
 async function renderProjects(container) {
   container.innerHTML = `<div class="projects-loading">carregando...</div>`;
 

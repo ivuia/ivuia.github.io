@@ -13,6 +13,7 @@ async function renderAbout(container) {
   container.innerHTML = `
     <div class="about-wrapper">
 
+      <!-- topo: avatar grande + nome + bio -->
       <div class="about-top">
         <img src="${data.avatar}" alt="avatar" class="about-avatar" />
         <div class="about-top-text">
@@ -22,9 +23,12 @@ async function renderAbout(container) {
         </div>
       </div>
 
+      <!-- corpo: duas colunas -->
       <div class="about-body">
 
-        <div class="about-row">
+        <!-- coluna esquerda -->
+        <div class="about-col-left">
+
           ${
             data.informacoes
               ? `
@@ -35,7 +39,8 @@ async function renderAbout(container) {
                 ${data.informacoes.localizacao ? `<li>${data.informacoes.localizacao}</li>` : ""}
                 ${data.informacoes.ocupacao ? `<li>${data.informacoes.ocupacao}</li>` : ""}
               </ul>
-            </div>`
+            </div>
+          `
               : ""
           }
 
@@ -45,38 +50,77 @@ async function renderAbout(container) {
             <div class="about-block">
               <span class="about-block-title">atualmente</span>
               <div class="about-now">
-                ${[["lendo", data.atualmente.lendo], ["assistindo", data.atualmente.assistindo], ["jogando", data.atualmente.jogando]]
-                  .filter(([, v]) => v && v.length)
-                  .map(([k, v]) => `
-                    <div class="about-now-row">
-                      <span class="about-now-key">${k}</span>
-                      <span class="about-now-val">${[].concat(v).join(" · ")}</span>
-                    </div>`)
-                  .join("")}
+                ${
+                  (() => {
+                    const renderNowRows = (key, val) => {
+                      if (!val) return '';
+                      const items = Array.isArray(val) ? val : [val];
+                      return items.map((item, i) => `
+                        <div class="about-now-row">
+                          <span class="about-now-key">${i === 0 ? key : ''}</span>
+                          <span class="about-now-val">${item}</span>
+                        </div>`).join('');
+                    };
+                    return [
+                      renderNowRows('lendo', data.atualmente.lendo),
+                      renderNowRows('assistindo', data.atualmente.assistindo),
+                      renderNowRows('jogando', data.atualmente.jogando),
+                    ].join('');
+                  })()
+                }
               </div>
-            </div>`
+            </div>
+          `
               : ""
           }
+
         </div>
 
+        <!-- coluna direita: favoritos em 3 subcolunas -->
         ${
           data.favoritos
             ? `
-          <div class="about-block">
-            <span class="about-block-title">favoritos</span>
-            <div class="about-favs-grid">
-              ${[["artistas", data.favoritos.artistas], ["jogos", data.favoritos.jogos], ["animes", data.favoritos.animes]]
-                .filter(([, v]) => v && v.length)
-                .map(([k, v]) => `
+          <div class="about-col-right">
+            <div class="about-block">
+              <span class="about-block-title">favoritos</span>
+              <div class="about-favs-grid">
+                ${
+                  data.favoritos.artistas && data.favoritos.artistas.length > 0
+                    ? `
                   <div class="about-fav-col">
-                    <span class="about-fav-label">${k}</span>
+                    <span class="about-fav-label">artistas</span>
                     <ul class="about-fav-list">
-                      ${v.map((i) => `<li>${i}</li>`).join("")}
+                      ${data.favoritos.artistas.map((a) => `<li>${a}</li>`).join("")}
                     </ul>
-                  </div>`)
-                .join("")}
+                  </div>`
+                    : ""
+                }
+                ${
+                  data.favoritos.jogos && data.favoritos.jogos.length > 0
+                    ? `
+                  <div class="about-fav-col">
+                    <span class="about-fav-label">jogos</span>
+                    <ul class="about-fav-list">
+                      ${data.favoritos.jogos.map((j) => `<li>${j}</li>`).join("")}
+                    </ul>
+                  </div>`
+                    : ""
+                }
+                ${
+                  data.favoritos.animes && data.favoritos.animes.length > 0
+                    ? `
+                  <div class="about-fav-col">
+                    <span class="about-fav-label">animes</span>
+                    <ul class="about-fav-list">
+                      ${data.favoritos.animes.map((a) => `<li>${a}</li>`).join("")}
+                    </ul>
+                  </div>`
+                    : ""
+                }
+              </div>
             </div>
-          </div>`
+          </div>
+        `
             : ""
         }
 

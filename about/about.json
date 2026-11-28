@@ -1,6 +1,6 @@
 {
   "avatar": "src/imgs/avatar.gif",
-  "nome": "Gabriel",
+  "nome": "interlude",
   "ocupacao": "desenvolvedor em formação",
   "bio": "Olá! Meu nome é Gabriel. Estou estudando programação com foco em desenvolvimento web. Atualmente estou construindo projetos próprios para desenvolver minhas habilidades e criar um portfólio para futuras oportunidades na área de tecnologia.",
   "informacoes": {
@@ -15,7 +15,7 @@
   },
   "atualmente": {
     "lendo": ["Spy x family"],
-    "assistindo": ["The Apothecary Diaries"],
+    "assistindo": ["Fate/Stay Night"],
     "jogando": ["Osu!", "subahibi"]
   }
 }

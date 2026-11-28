@@ -1,30 +1,30 @@
 [
   {
-    "name": "ivuia.github.io",
+    "name": "blazerTweaks.github.io",
     "desc": "Site pessoal",
-    "url": "https://github.com/ivuia/ivuia.github.io",
+    "url": "https://github.com/blazerTweaks/blazerTweaks.github.io",
     "lang": ["HTML", "CSS", "JS"],
     "status": "concluído"
   },
   {
     "name": "RSS-Reader",
     "desc": "Leitor de RSS com interface web moderna.",
-    "url": "https://github.com/ivuia/RSS-Reader",
+    "url": "https://github.com/blazerTweaks/RSS-Reader",
     "lang": ["HTML", "JS"],
-    "status": "pausado"
+    "status": "em andamento"
   },
   {
     "name": "aidoku-pt-br-sources",
     "desc": "Lista de fontes para o Aidoku em Português do Brasil.",
-    "url": "https://github.com/ivuia/aidoku-pt-br-sources",
+    "url": "https://github.com/blazerTweaks/aidoku-pt-br-sources",
     "lang": "Rust",
     "status": "em andamento"
   },
   {
-    "name": "Remilia",
-    "desc": "Navegador focado em privacidade baseado no LibreWolf",
-    "url": "https://github.com/ivuia/Remilia",
-    "lang": ["Python", "Shell", "PowerShell"],
-    "status": "em andamento"
+    "name": "BuzzHeavier-Manager",
+    "desc": "Interface web para gerenciar arquivos no buzzHeavier.",
+    "url": "https://github.com/blazerTweaks/BuzzHeavier-Manager",
+    "lang": "React",
+    "status": "pausado"
   }
 ]

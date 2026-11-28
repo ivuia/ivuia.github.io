@@ -50,7 +50,7 @@ document.addEventListener("DOMContentLoaded", function () {
     });
   });
 
-  const originalTitle = "ivuia";
+  const originalTitle = "interlude";
   let index = 1;
   let isDeleting = false;
   const speed = 700;
@@ -84,10 +84,12 @@ document.addEventListener("DOMContentLoaded", function () {
 
   const sections = {
     home: main.innerHTML,
+    // journal NÃO fica em cache — é sempre renderizado via fetch
     projects: document.getElementById("section-projects").innerHTML,
     about: document.getElementById("section-about").innerHTML,
   };
 
+  // Template do journal (estrutura base, sem conteúdo dinâmico)
   const journalTemplate = document.getElementById("section-journal").innerHTML;
 
   const navMap = {
